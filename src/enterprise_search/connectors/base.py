@@ -1,7 +1,7 @@
 """The common connector interface. Every data source implements these three methods."""
 from abc import ABC, abstractmethod
+from collections.abc import Iterable
 from datetime import datetime
-from typing import Iterable
 
 from enterprise_search.schemas import Document
 
