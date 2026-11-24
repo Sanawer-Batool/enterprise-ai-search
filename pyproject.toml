@@ -1,0 +1,23 @@
+[project]
+name = "enterprise-search"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi", "uvicorn[standard]", "pydantic>=2", "pydantic-settings", "pyyaml",
+  "qdrant-client", "psycopg[binary]", "sqlalchemy", "minio",
+  "litellm", "pyjwt", "structlog", "httpx",
+]
+
+[project.optional-dependencies]
+ml = ["FlagEmbedding", "sentence-transformers", "docling"]
+eval = ["ragas", "datasets", "pandas"]
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "pre-commit"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["integration: needs docker services running"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
