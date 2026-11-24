@@ -1,5 +1,6 @@
 """Core data contracts shared by every stage. Agree on these in week 1."""
 from datetime import datetime
+
 from pydantic import BaseModel, Field
 
 
