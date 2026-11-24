@@ -1,4 +1,5 @@
 """Embedder interface so models can be swapped and compared."""
+
 from abc import ABC, abstractmethod
 
 

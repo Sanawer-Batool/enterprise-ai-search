@@ -1,4 +1,5 @@
 """Central settings loaded from environment (.env) and configs/settings.yaml."""
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 

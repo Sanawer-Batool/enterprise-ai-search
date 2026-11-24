@@ -1,8 +1,15 @@
-.PHONY: setup up down test lint api ingest eval
+.PHONY: setup up init smoke reset down test test-integration lint api ingest eval
 setup:
-	python -m venv .venv && . .venv/bin/activate && pip install -e ".[dev,ml,eval]"
+	python3.11 -m venv .venv && . .venv/bin/activate && python -m pip install -e ".[dev,ml,eval]"
 up:
-	docker compose up -d postgres minio qdrant
+	docker compose up -d --wait postgres minio qdrant
+	python scripts/init_infra.py
+init:
+	python scripts/init_infra.py
+smoke:
+	python scripts/smoke.py
+reset:   # DESTROYS all local data volumes
+	docker compose down -v
 down:
 	docker compose down
 test:
