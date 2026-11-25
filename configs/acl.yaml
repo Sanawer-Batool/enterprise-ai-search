@@ -1,0 +1,34 @@
+# Simulated enterprise access control (see docs/decisions/0003-acl-assignment.md).
+# Deterministic: the same doc_id always receives the same groups, on every machine and run.
+
+groups:
+  HR: "People and policy content"
+  Finance: "Financial filings and reports"
+  Engineering: "Technical documentation"
+  Compliance: "Regulatory and compliance material"
+  Product: "Product catalogue data"
+  Everyone: "Company-wide content visible to all staff"
+
+# dataset = the part of doc_id before the first ':'  (see src/enterprise_search/ids.py)
+dataset_groups:
+  gitlab-handbook: HR
+  kubernetes: Engineering
+  python: Engineering
+  sec: Finance
+  compliance: Compliance
+  products: Product
+
+# A fixed slice of every dataset is ALSO visible to everyone. This produces documents with
+# two groups, which exercises the "match any group" logic and cross-department sharing.
+shared_slice:
+  group: Everyone
+  percent: 10
+
+# Simulated users for the API and tests. Real SSO/JWT is a deferred upgrade.
+users:
+  alice-hr: [HR, Everyone]
+  bob-finance: [Finance, Everyone]
+  carol-eng: [Engineering, Everyone]
+  dan-compliance: [Compliance, Everyone]
+  erin-product: [Product, Everyone]
+  admin-all: [HR, Finance, Engineering, Compliance, Product, Everyone]  # used for eval runs
