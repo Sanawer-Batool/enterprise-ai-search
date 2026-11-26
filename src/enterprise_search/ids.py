@@ -38,6 +38,14 @@ def content_version(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()[:16]
 
 
+def in_sample(doc_id: str, pct: int) -> bool:
+    """Return whether doc_id belongs to a deterministic, salted percentage sample."""
+    if not 0 <= pct <= 100:
+        raise ValueError("pct must be between 0 and 100")
+    digest = hashlib.sha256(f"sample:{doc_id}".encode()).digest()
+    return int.from_bytes(digest[:8], "big") % 100 < pct
+
+
 def make_chunk_id(doc_id: str, version: str, chunk_index: int) -> str:
     """Deterministic chunk id. Same doc + same version + same position -> same id."""
     if chunk_index < 0:

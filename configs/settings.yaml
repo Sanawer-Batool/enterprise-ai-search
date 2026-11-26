@@ -2,6 +2,11 @@ chunking:
   target_tokens: 400
   overlap_tokens: 50
   keep_tables_whole: true
+  table_max_tokens: 1000
+embedding:
+  with_context: true
+  batch_size: 16
+  max_length: 1024
 retrieval:
   dense_top_k: 50
   sparse_top_k: 50

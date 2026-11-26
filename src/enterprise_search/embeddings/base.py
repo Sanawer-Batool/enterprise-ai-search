@@ -1,11 +1,24 @@
-"""Embedder interface so models can be swapped and compared."""
+from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class SparseVec:
+    indices: list[int]
+    values: list[float]
+
+
+@dataclass(frozen=True)
+class Embedding:
+    dense: list[float]
+    sparse: SparseVec
 
 
 class Embedder(ABC):
-    @abstractmethod
-    def embed_dense(self, texts: list[str]) -> list[list[float]]: ...
+    dense_dim: int
 
     @abstractmethod
-    def embed_sparse(self, texts: list[str]) -> list[dict[int, float]]: ...
+    def embed(self, texts: list[str]) -> list[Embedding]:
+        """Embed documents or queries (BGE-M3 needs no instruction prefix)."""

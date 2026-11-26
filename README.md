@@ -10,6 +10,14 @@ Query: FastAPI -> hybrid retrieval (dense + sparse, ACL-filtered) -> RRF -> rera
 Cross-cutting: evaluation harness, structured logging, Docker Compose.
 See `docs/architecture.md` and `docs/diagrams/`.
 
+## Ingestion sources
+Markdown and reStructuredText folders, compliance PDFs, SEC 10-K submissions, and products
+loaded into Postgres are supported. Run `make init` before loading products, then use
+`python scripts/load_products.py` and `python scripts/run_ingestion.py <source>`.
+Use `--sample-pct N` for deterministic partial runs; partial runs do not delete unsampled docs.
+Use `--reindex` after parser or chunking changes. Run `python scripts/sec_headings_report.py`
+to inspect SEC Part/Item coverage.
+
 ## Quick start
 ```bash
 cp .env.example .env

@@ -1,5 +1,8 @@
 """Central settings loaded from environment (.env) and configs/settings.yaml."""
 
+from pathlib import Path
+
+import yaml
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -23,5 +26,18 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     jwt_secret: str = "change_me"
 
+    @property
+    def postgres_dsn(self) -> str:
+        return (
+            f"postgresql://{self.postgres_user}:{self.postgres_password}"
+            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
+        )
+
 
 settings = Settings()
+
+
+def load_yaml_config(path: str = "configs/settings.yaml") -> dict:
+    """Tuning values (chunk size, top-k, ...). Secrets stay in .env, never here."""
+    config_path = Path(path)
+    return (yaml.safe_load(config_path.read_text()) or {}) if config_path.exists() else {}

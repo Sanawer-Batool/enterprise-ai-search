@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 
 class Document(BaseModel):
     doc_id: str  # see ids.make_doc_id
-    source: str  # connector name, e.g. "local_folder", "postgres_products"
+    source: str  # dataset name used for filtering, e.g. "kubernetes", "gitlab-handbook"
     uri: str  # where the raw file lives (MinIO key, URL, ...)
     title: str | None = None
     doc_type: str | None = None  # policy, product, docs, filing, handbook, ...

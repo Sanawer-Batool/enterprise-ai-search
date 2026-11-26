@@ -1,0 +1,27 @@
+data_root: data/raw/enterprise-ai-datasets
+sources:
+  gitlab-handbook:
+    path: gitlab-handbook/handbook/content/handbook
+    include_ext: [.md]
+    doc_type: handbook
+  kubernetes:
+    path: engineering/kubernetes/content/en/docs
+    include_ext: [.md]
+    doc_type: docs
+  python:
+    path: engineering/python/Doc
+    include_ext: [.rst]
+    doc_type: docs
+  compliance:
+    path: compliance
+    include_ext: [.pdf]
+    doc_type: policy
+  products:
+    type: postgres_products
+    doc_type: product
+  sec:
+    path: finance/sec_filings/sec-edgar-filings
+    include_ext: [.txt]
+    doc_type: filing
+    key_mode: parent
+    fmt: .sec

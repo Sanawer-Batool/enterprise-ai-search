@@ -9,7 +9,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-ml = ["FlagEmbedding", "sentence-transformers", "docling"]
+ml = [
+  "FlagEmbedding", "sentence-transformers", "docling", "beautifulsoup4", "lxml",
+  "torch", "transformers",
+]
 eval = ["ragas", "datasets", "pandas"]
 dev = ["pytest", "pytest-cov", "ruff", "mypy", "pre-commit"]
 
