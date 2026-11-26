@@ -16,3 +16,6 @@ Decision:
   detection relies on version, not on updated_at.
 Consequences: re-ingesting identical input produces identical ids and zero writes. Verified by
 tests/integration/test_ingestion_idempotency.py in week 2.
+
+## Addendum: reindex
+A reindex (`--reindex`) re-ingests a document whose raw bytes did not change, for example after a parser or chunker fix. Because chunk ids depend on version and index, the runner upserts the new chunks first and then deletes every chunk of that document that is not in the new set. This removes stale tail chunks from the earlier chunking and leaves no search gap.
