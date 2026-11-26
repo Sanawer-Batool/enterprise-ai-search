@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -42,16 +42,16 @@ def test_negative_chunk_index_rejected():
 
 
 def _chunk_kwargs(**overrides):
-    base = dict(
-        chunk_id=make_chunk_id("d:1", "v1", 0),
-        doc_id="d:1",
-        chunk_index=0,
-        text="some text",
-        token_count=2,
-        source="local_folder",
-        version="v1",
-        updated_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
-    )
+    base = {
+        "chunk_id": make_chunk_id("d:1", "v1", 0),
+        "doc_id": "d:1",
+        "chunk_index": 0,
+        "text": "some text",
+        "token_count": 2,
+        "source": "local_folder",
+        "version": "v1",
+        "updated_at": datetime(2026, 1, 1, tzinfo=UTC),
+    }
     base.update(overrides)
     return base
 
@@ -66,13 +66,13 @@ def test_chunk_rejects_negative_index():
 
 
 def test_document_status_is_restricted():
-    kwargs = dict(
-        doc_id="d:1",
-        source="s",
-        uri="u",
-        version="v1",
-        updated_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
-    )
+    kwargs = {
+        "doc_id": "d:1",
+        "source": "s",
+        "uri": "u",
+        "version": "v1",
+        "updated_at": datetime(2026, 1, 1, tzinfo=UTC),
+    }
     assert Document(**kwargs).status == "active"
     with pytest.raises(ValidationError):
         Document(**kwargs, status="archived")
