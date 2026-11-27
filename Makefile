@@ -1,4 +1,4 @@
-.PHONY: setup up init smoke reset down test test-integration itest lint api ingest eval
+.PHONY: setup up init smoke reset down test test-integration itest acltest lint api ingest eval
 setup:
 	python3.11 -m venv .venv && . .venv/bin/activate && python -m pip install -e ".[dev,ml,eval]"
 up:
@@ -18,6 +18,8 @@ test-integration:
 	pytest -m integration
 itest:
 	pytest -m integration tests/integration/test_update_delete.py -v
+acltest:
+	pytest -m integration tests/integration/test_acl_isolation.py -v
 lint:
 	ruff check src tests && ruff format --check src tests
 api:
