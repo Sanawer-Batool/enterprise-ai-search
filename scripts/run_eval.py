@@ -13,11 +13,12 @@ from enterprise_search.indexing.qdrant_store import QdrantStore
 from enterprise_search.retrieval.base import Retriever
 from enterprise_search.retrieval.dense import DenseRetriever
 from enterprise_search.retrieval.hybrid import HybridRetriever
+from enterprise_search.retrieval.reranker import BgeReranker, RerankedRetriever
 from enterprise_search.retrieval.sparse import SparseRetriever
 
 
-def build_retriever(name: str) -> Retriever:
-    if name not in {"dense", "sparse", "hybrid"}:
+def build_retriever(name: str, candidates: int = 10) -> Retriever:
+    if name not in {"dense", "sparse", "hybrid", "hybrid_rerank"}:
         raise SystemExit(f"unknown retriever: {name}")
     settings = Settings()
     embedder = BgeM3Embedder(model_name=settings.embedding_model)
@@ -27,6 +28,10 @@ def build_retriever(name: str) -> Retriever:
         return SparseRetriever(embedder, store)
     if name == "hybrid":
         return HybridRetriever(embedder, store)
+    if name == "hybrid_rerank":
+        return RerankedRetriever(
+            HybridRetriever(embedder, store), BgeReranker(quantize=True), candidates
+        )
     return DenseRetriever(embedder, store)
 
 
@@ -34,6 +39,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--retriever", default="dense")
     parser.add_argument("--top-k", type=int, default=50)
+    parser.add_argument("--candidates", type=int, default=10, help="reranker candidate depth")
+    parser.add_argument("--threads", type=int, default=None, help="torch CPU threads")
     parser.add_argument(
         "--show-misses",
         type=int,
@@ -41,8 +48,16 @@ def main() -> None:
         help="print N queries whose gold document is not in the top 10",
     )
     args = parser.parse_args()
+    if args.threads is not None:
+        if args.threads < 1:
+            parser.error("--threads must be at least 1")
+        import torch
+
+        torch.set_num_threads(args.threads)
     if args.top_k < 1:
         parser.error("--top-k must be at least 1")
+    if args.candidates < 1:
+        parser.error("--candidates must be at least 1")
     if args.show_misses < 0:
         parser.error("--show-misses cannot be negative")
 
@@ -50,7 +65,7 @@ def main() -> None:
     if not queries:
         parser.error(f"golden set is empty: {GOLDEN_PATH}")
     print(f"golden queries: {len(queries)} {dict(Counter(query.source for query in queries))}")
-    retriever = build_retriever(args.retriever)
+    retriever = build_retriever(args.retriever, args.candidates)
     try:
         results = evaluate(retriever, queries, top_k=args.top_k)
     finally:
