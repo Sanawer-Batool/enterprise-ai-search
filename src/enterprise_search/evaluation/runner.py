@@ -39,7 +39,7 @@ class QueryResult:
     question_type: str
     question: str
     gold_doc_id: str
-    metrics: dict[str, float]
+    metrics: dict[str, float | None]
     latency_ms: float
     top_docs: list[str]
 
@@ -69,13 +69,18 @@ def evaluate(
         documents = collapse_to_docs(hits)
         relevant = {query.gold_doc_id}
         pairs = [(hit.doc_id, hit.text) for hit in hits]
-        metrics = {f"recall@{k}": recall_at_k(documents, relevant, k) for k in KS}
+        metrics: dict[str, float | None] = {
+            f"recall@{k}": recall_at_k(documents, relevant, k) for k in KS
+        }
         metrics["mrr"] = mrr(documents, relevant)
         metrics["ndcg@10"] = ndcg_at_k(documents, relevant, 10)
-        metrics["evidence@5"] = evidence_hit_at_k(pairs, query.gold_doc_id, query.evidence_quote, 5)
-        metrics["evidence@10"] = evidence_hit_at_k(
-            pairs, query.gold_doc_id, query.evidence_quote, 10
-        )
+        has_quote = bool(" ".join(query.evidence_quote.split()))
+        for k in (5, 10):
+            metrics[f"evidence@{k}"] = (
+                evidence_hit_at_k(pairs, query.gold_doc_id, query.evidence_quote, k)
+                if has_quote
+                else None
+            )
         results.append(
             QueryResult(
                 query.query_id,
@@ -93,13 +98,15 @@ def evaluate(
     return results
 
 
-def _mean(results: list[QueryResult]) -> dict[str, float | int]:
+def _mean(results: list[QueryResult]) -> dict[str, float | int | None]:
     if not results:
         raise ValueError("cannot aggregate an empty evaluation")
-    output: dict[str, float | int] = {
-        metric: statistics.fmean(result.metrics[metric] for result in results)
-        for metric in METRIC_NAMES
-    }
+    output: dict[str, float | int | None] = {}
+    for metric in METRIC_NAMES:
+        present = [
+            result.metrics[metric] for result in results if result.metrics[metric] is not None
+        ]
+        output[metric] = statistics.fmean(present) if present else None
     output["latency_ms"] = statistics.fmean(result.latency_ms for result in results)
     output["n"] = len(results)
     return output
@@ -122,7 +129,10 @@ def format_scorecard(name: str, aggregate_results: dict) -> str:
     header += f"{'lat_ms':>9}"
 
     def format_row(label: str, metrics: dict) -> str:
-        values = "".join(f"{metrics[column]:>12.3f}" for column in METRIC_NAMES)
+        values = "".join(
+            f"{'n/a':>12}" if metrics[column] is None else f"{metrics[column]:>12.3f}"
+            for column in METRIC_NAMES
+        )
         return f"{label:<18}{metrics['n']:>4}{values}{metrics['latency_ms']:>9.0f}"
 
     lines = [
@@ -135,6 +145,7 @@ def format_scorecard(name: str, aggregate_results: dict) -> str:
     lines.append("* fewer than 10 queries: treat as noisy")
     lines.append("recall/mrr/ndcg: document level (chunks collapsed to documents).")
     lines.append("evidence@k: top-k chunks include the gold quote from the gold document.")
+    lines.append("evidence@k: averaged only over queries that have a quote (n/a = none).")
     return "\n".join(lines)
 
 
