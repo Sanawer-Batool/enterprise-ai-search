@@ -20,6 +20,6 @@ class DenseRetriever(Retriever):
         if len(embeddings) != 1:
             raise RuntimeError(f"expected one query embedding, got {len(embeddings)}")
         return [
-            hit_from_payload(hit.chunk_id, hit.score, hit.payload)
+            hit_from_payload(hit.chunk_id, hit.score, hit.payload, dense_score=hit.score)
             for hit in self._store.search_dense(embeddings[0].dense, top_k, acl)
         ]

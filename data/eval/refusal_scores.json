@@ -1,0 +1,575 @@
+{
+ "positives": [
+  {
+   "id": "q-01686c0c",
+   "query": "What must a body demonstrate to avoid a conflict of interest according to Article 41 of the GDPR?",
+   "source": "compliance",
+   "signal": 0.61628276,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-01990f69",
+   "query": "What risks does Alphabet Inc. face related to foreign currency exchange rates according to their 10-K filing for the period ending December 31, 2024?",
+   "source": "sec",
+   "signal": 0.7736456,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-02ce446b",
+   "query": "Ubiquiti Networks USG security gateway for home and business",
+   "source": "products",
+   "signal": 0.7762612,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-05cc974d",
+   "query": "What is the recommended sample size for testing using the RITE method?",
+   "source": "gitlab-handbook",
+   "signal": 0.6597012,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-0a0bbd2c",
+   "query": "How can I reduce repetition in my GitLab CI/CD pipeline?",
+   "source": "gitlab-handbook",
+   "signal": 0.7311919,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-0cde3f83",
+   "query": "What are the categories under the 'Govern' function in the NIST Cybersecurity Framework?",
+   "source": "compliance",
+   "signal": 0.6194908,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-0f765131",
+   "query": "What does the output look like when validating a Cassandra StatefulSet?",
+   "source": "kubernetes",
+   "signal": 0.6863843,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-12d19325",
+   "query": "TNP Products 10FT HDMI to DVI cable for projector",
+   "source": "products",
+   "signal": 0.8118881,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-15105572",
+   "query": "How do I query for project pipelines using GraphQL?",
+   "source": "gitlab-handbook",
+   "signal": 0.7908131,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-167c0699",
+   "query": "jvomk MacBook Pro 16 inch soft touch case with keyboard cover",
+   "source": "products",
+   "signal": 0.79933417,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-1d0a64e0",
+   "query": "What is the storage version for the crontabs CustomResourceDefinition?",
+   "source": "kubernetes",
+   "signal": 0.7168393,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-20d36223",
+   "query": "What does ClaimValidationRule configure in kube-apiserver?",
+   "source": "kubernetes",
+   "signal": 0.81648874,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-25f5116d",
+   "query": "What does the normpath function do in Python's os.path module?",
+   "source": "python",
+   "signal": 0.65498924,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-2e6f5af6",
+   "query": "5x3ft vinyl photography backdrop for parties and events",
+   "source": "products",
+   "signal": 0.71199787,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-300b1f8a",
+   "query": "Thermaltake 120mm smart case fan with temperature sensor",
+   "source": "products",
+   "signal": 0.76703215,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-322205f6",
+   "query": "What are some session names from the Sales Kickoff 2022 for Enterprise Sales Strategic Account Leaders?",
+   "source": "gitlab-handbook",
+   "signal": 0.7590956,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-35fcc41c",
+   "query": "What are the principles for processing personal data according to GDPR?",
+   "source": "compliance",
+   "signal": 0.75873715,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-378719a0",
+   "query": "13.3 inch 2-in-1 laptop with 16GB RAM and 512GB SSD",
+   "source": "products",
+   "signal": 0.6722126,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-37b76cfb",
+   "query": "What are the responsibilities of organizational leadership in cybersecurity according to NIST CSF 2.0?",
+   "source": "compliance",
+   "signal": 0.7405859,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-3a4d1f4c",
+   "query": "What points are awarded for having a valid business email address in the demographic scoring model?",
+   "source": "gitlab-handbook",
+   "signal": 0.68074226,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-3b72089b",
+   "query": "What is the default directory for cache in kubectl configuration?",
+   "source": "kubernetes",
+   "signal": 0.6256201,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-3cdb2b03",
+   "query": "What are the four Tiers of cybersecurity risk governance according to NIST CSF 2.0?",
+   "source": "compliance",
+   "signal": 0.777581,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-3e91cd93",
+   "query": "15.6 inch touchscreen replacement screen 40PIN connector",
+   "source": "products",
+   "signal": 0.6044265,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-3ea24de2",
+   "query": "What is the amount the IRS is seeking from Microsoft Corp for tax years 2004 to 2013?",
+   "source": "sec",
+   "signal": 0.6077535,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-40361774",
+   "query": "JVC camcorder compatible battery for Everio models",
+   "source": "products",
+   "signal": 0.75360775,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-4207b97e",
+   "query": "What is the purpose of the StartNamespaceDeclHandler method in the xml.parsers.expat module?",
+   "source": "python",
+   "signal": 0.73070973,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-44822c32",
+   "query": "ALMOCN PCA9685 16-channel PWM controller board",
+   "source": "products",
+   "signal": 0.7736461,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-50a66234",
+   "query": "XFX graphics card 4GB GDDR5 dual fan cooling",
+   "source": "products",
+   "signal": 0.6312158,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-5e3b73ff",
+   "query": "What legal issues is NVIDIA currently facing related to shareholder claims?",
+   "source": "sec",
+   "signal": 0.6870803,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-61661240",
+   "query": "Where can I find Amazon's investor relations information and SEC filings?",
+   "source": "sec",
+   "signal": 0.6761417,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-62712ed0",
+   "query": "How do you create a new class method descriptor in Python?",
+   "source": "python",
+   "signal": 0.7108456,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-67fd2f81",
+   "query": "What are the requirements for establishing a supervisory authority under GDPR?",
+   "source": "compliance",
+   "signal": 0.76628315,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-6b47f6e1",
+   "query": "What does the function isfinite(x) return when x is a finite number?",
+   "source": "python",
+   "signal": 0.68008024,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-6c844e61",
+   "query": "How can I enable the metrics-server addon in Minikube?",
+   "source": "kubernetes",
+   "signal": 0.755805,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-732970bb",
+   "query": "micro USB cable for smartphone and printer, 2.4A",
+   "source": "products",
+   "signal": 0.62789977,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-7402e0d1",
+   "query": "What support does the UX team provide for AI-related issues?",
+   "source": "gitlab-handbook",
+   "signal": 0.773541,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-751f7aff",
+   "query": "What should we consider when deciding whether to refactor code?",
+   "source": "gitlab-handbook",
+   "signal": 0.6875178,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-754db009",
+   "query": "What fields can storage administrators configure for a CSI persistent volume?",
+   "source": "kubernetes",
+   "signal": 0.80461866,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-76537d79",
+   "query": "What must webhooks with side effects do when handling `dryRun: true` admission requests?",
+   "source": "kubernetes",
+   "signal": 0.809978,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-7fb40c37",
+   "query": "How long is the validity period for a certification issued under Article 42 of the GDPR?",
+   "source": "compliance",
+   "signal": 0.71468544,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-828c52e7",
+   "query": "What command option provides help for the upgrade process in kubeadm?",
+   "source": "kubernetes",
+   "signal": 0.7663344,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-8c70b54f",
+   "query": "Where is Microsoft's corporate headquarters located?",
+   "source": "sec",
+   "signal": 0.65324676,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-8f411165",
+   "query": "How does NVIDIA allocate the purchase price in a business acquisition?",
+   "source": "sec",
+   "signal": 0.68987143,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-98f70bb3",
+   "query": "foldable bluetooth keyboard with numeric keys and rechargeable battery",
+   "source": "products",
+   "signal": 0.7625576,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-9a4a087f",
+   "query": "What accounting standard did NVIDIA adopt in fiscal year 2025 regarding disclosures of significant expenses in operating segments?",
+   "source": "sec",
+   "signal": 0.7513672,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-9fd6c7bb",
+   "query": "What are the total deferred tax assets for Apple Inc. for the fiscal year ending September 27, 2025?",
+   "source": "sec",
+   "signal": 0.78880346,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-a10349c0",
+   "query": "Marware lightweight foam case for Kindle Fire",
+   "source": "products",
+   "signal": 0.7497778,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-a2f8f650",
+   "query": "What were the total costs of revenues for Alphabet Inc. for the year ending December 31, 2025?",
+   "source": "sec",
+   "signal": 0.7910478,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-a5519977",
+   "query": "What is the status of indemnification claims for Alphabet Inc. as of December 31, 2025?",
+   "source": "sec",
+   "signal": 0.7150348,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-a85cf456",
+   "query": "What was the outcome of the U.S. District Court ruling regarding Google's antitrust violations in August 2024?",
+   "source": "sec",
+   "signal": 0.65354824,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-ade9562c",
+   "query": "portable power bank with AA batteries and multiple tips",
+   "source": "products",
+   "signal": 0.6934364,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-b33eed87",
+   "query": "What were the realized gains from sales of available-for-sale securities for Microsoft Corp for the fiscal year ending June 30, 2026?",
+   "source": "sec",
+   "signal": 0.7168895,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-b4db6566",
+   "query": "What were the total proceeds from or repayments of commercial paper for Apple Inc. in the fiscal year ending September 26, 2026?",
+   "source": "sec",
+   "signal": 0.7580559,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-b4df7182",
+   "query": "What does the function PyArg_ParseArray do in Python?",
+   "source": "python",
+   "signal": 0.63147825,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-bc006309",
+   "query": "What should Area Sales Managers do to ensure effective recruiting at GitLab?",
+   "source": "gitlab-handbook",
+   "signal": 0.7791754,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-c098bf42",
+   "query": "What is the slug for the Customer Support department in the Engineering division?",
+   "source": "gitlab-handbook",
+   "signal": 0.63847995,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-ca83631d",
+   "query": "How can I contact the Corporate Security support team for help?",
+   "source": "gitlab-handbook",
+   "signal": 0.7228197,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-cff50dca",
+   "query": "What was Microsoft's Cloud revenue for the fiscal year ending June 30, 2025?",
+   "source": "sec",
+   "signal": 0.7612238,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-db1ea2a7",
+   "query": "What is the onboarding process for Customer Success Managers and Customer Success Architects at GitLab?",
+   "source": "gitlab-handbook",
+   "signal": 0.74856055,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-e3c7c249",
+   "query": "What was the diluted net income per share for Alphabet Inc. for the year ended December 31, 2023?",
+   "source": "sec",
+   "signal": 0.7563257,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-e65eef1a",
+   "query": "How can WordPress be installed in a Kubernetes cluster?",
+   "source": "kubernetes",
+   "signal": 0.6507759,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-eac01891",
+   "query": "What are Quick-Start Guides and how do they assist organizations with the CSF?",
+   "source": "compliance",
+   "signal": 0.6806999,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-ecf259ad",
+   "query": "What was the diluted net income per share for Class A shares for Alphabet Inc. in the fiscal year ending December 31, 2025?",
+   "source": "sec",
+   "signal": 0.78646684,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-f2a15b35",
+   "query": "What does the PYTHON_CONTEXT_AWARE_WARNINGS environment variable do when set to 1?",
+   "source": "python",
+   "signal": 0.7815583,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-f5d08b9b",
+   "query": "How can I remove a task from a priority queue using the heapq module?",
+   "source": "python",
+   "signal": 0.7078401,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-f737ac35",
+   "query": "3.5mm headphone adapter for iPhone models",
+   "source": "products",
+   "signal": 0.72615016,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-f7683d85",
+   "query": "5 inch rearview mirror dash cam with backup camera",
+   "source": "products",
+   "signal": 0.6545595,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-f966ef3a",
+   "query": "What were Amazon's consolidated net sales for the year ending December 31, 2025?",
+   "source": "sec",
+   "signal": 0.7213407,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-f9944e09",
+   "query": "What happens if I run the program with the verbosity flag but without a value?",
+   "source": "python",
+   "signal": 0.6647289,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-fa8a383e",
+   "query": "What information can I find about the state of a container in a pod using kubectl describe pod?",
+   "source": "kubernetes",
+   "signal": 0.7441037,
+   "gold_in_top10": true
+  },
+  {
+   "id": "q-ffe9e44b",
+   "query": "How does the display list affect the drawing order of items in Tkinter?",
+   "source": "python",
+   "signal": 0.6629017,
+   "gold_in_top10": true
+  }
+ ],
+ "out_of_corpus": [
+  {
+   "id": "ooc01",
+   "query": "What was Tesla's total revenue in fiscal year 2024?",
+   "signal": 0.5866747,
+   "top_doc": "sec:GOOGL/10-K/0001652044-25-000014"
+  },
+  {
+   "id": "ooc02",
+   "query": "How do I configure Terraform remote state in an S3 bucket?",
+   "signal": 0.5023509,
+   "top_doc": "gitlab-handbook:engineering/architecture/design-documents/capacity_planning/_index.md"
+  },
+  {
+   "id": "ooc03",
+   "query": "What does HIPAA require for protecting patient health records?",
+   "signal": 0.5351729,
+   "top_doc": "sec:MSFT/10-K/0000950170-25-100235"
+  },
+  {
+   "id": "ooc04",
+   "query": "How do I write a Django REST framework serializer?",
+   "signal": 0.53773165,
+   "top_doc": "gitlab-handbook:engineering/architecture/design-documents/work_items_framework_vision/_index.md"
+  },
+  {
+   "id": "ooc05",
+   "query": "What was Meta's capital expenditure last year?",
+   "signal": 0.5382503,
+   "top_doc": "sec:GOOGL/10-K/0001652044-26-000018"
+  },
+  {
+   "id": "ooc06",
+   "query": "Which dishwasher has the best energy rating?",
+   "signal": 0.491503,
+   "top_doc": "sec:NVDA/10-K/0001045810-25-000023"
+  },
+  {
+   "id": "ooc07",
+   "query": "How should I set up Jenkins pipelines for a monorepo?",
+   "signal": 0.49006724,
+   "top_doc": "gitlab-handbook:engineering/architecture/design-documents/mfe_platform/_index.md"
+  },
+  {
+   "id": "ooc08",
+   "query": "What is Salesforce's parental leave policy?",
+   "signal": 0.5970493,
+   "top_doc": "gitlab-handbook:total-rewards/benefits/general-and-entity-benefits/_index.md"
+  },
+  {
+   "id": "ooc09",
+   "query": "What is the recommended ibuprofen dose for an adult?",
+   "signal": 0.45699126,
+   "top_doc": "kubernetes:reference/command-line-tools-reference/kube-controller-manager.md"
+  },
+  {
+   "id": "ooc10",
+   "query": "How does PCI DSS require cardholder data to be encrypted?",
+   "signal": 0.5754279,
+   "top_doc": "gitlab-handbook:security/security-assurance/security-risk/third-party-risk-management.md"
+  },
+  {
+   "id": "ooc11",
+   "query": "What is the difference between Docker Swarm and Docker Compose?",
+   "signal": 0.61739206,
+   "top_doc": "kubernetes:tasks/configure-pod-container/translate-compose-kubernetes.md"
+  },
+  {
+   "id": "ooc12",
+   "query": "Who won the 2022 FIFA World Cup?",
+   "signal": 0.43170577,
+   "top_doc": "sec:AMZN/10-K/0001018724-25-000004"
+  }
+ ]
+}

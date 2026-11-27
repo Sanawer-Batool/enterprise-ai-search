@@ -13,9 +13,12 @@ class Hit:
     text: str
     section_path: list[str]
     source: str
+    dense_score: float | None = None
 
 
-def hit_from_payload(chunk_id: str, score: float, payload: dict[str, Any]) -> Hit:
+def hit_from_payload(
+    chunk_id: str, score: float, payload: dict[str, Any], dense_score: float | None = None
+) -> Hit:
     return Hit(
         chunk_id=chunk_id,
         doc_id=payload["doc_id"],
@@ -23,6 +26,7 @@ def hit_from_payload(chunk_id: str, score: float, payload: dict[str, Any]) -> Hi
         text=payload["text"],
         section_path=list(payload.get("section_path") or []),
         source=payload.get("source", ""),
+        dense_score=dense_score,
     )
 
 

@@ -15,7 +15,7 @@ retrieval:
   final_context_chunks: 6
 generation:
   max_context_tokens: 6000
-  refuse_below_score: 0.2   # tune with the eval harness
+  refuse_below_score: 0.616   # top dense cosine (admin, hybrid); measured, see ADR 0008
 llm:
   max_budget_usd: 2.0
   temperature: 0.0

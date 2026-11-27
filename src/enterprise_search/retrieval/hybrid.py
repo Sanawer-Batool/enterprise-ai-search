@@ -51,6 +51,7 @@ class HybridRetriever(Retriever):
         by_id = {}
         for chunk in [*sparse, *dense]:
             by_id[chunk.chunk_id] = chunk
+        dense_scores = {chunk.chunk_id: chunk.score for chunk in dense}
         fused = reciprocal_rank_fusion(
             [[chunk.chunk_id for chunk in dense], [chunk.chunk_id for chunk in sparse]],
             k=self._rrf_k,
@@ -59,6 +60,7 @@ class HybridRetriever(Retriever):
             replace(
                 hit_from_payload(chunk_id, by_id[chunk_id].score, by_id[chunk_id].payload),
                 score=score,
+                dense_score=dense_scores.get(chunk_id),
             )
             for chunk_id, score in fused[:top_k]
         ]
