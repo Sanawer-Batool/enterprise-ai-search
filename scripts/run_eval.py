@@ -10,16 +10,23 @@ from enterprise_search.embeddings.bge_m3 import BgeM3Embedder
 from enterprise_search.evaluation.golden_set import GOLDEN_PATH, load_golden
 from enterprise_search.evaluation.runner import aggregate, evaluate, format_scorecard, save_run
 from enterprise_search.indexing.qdrant_store import QdrantStore
+from enterprise_search.retrieval.base import Retriever
 from enterprise_search.retrieval.dense import DenseRetriever
+from enterprise_search.retrieval.hybrid import HybridRetriever
+from enterprise_search.retrieval.sparse import SparseRetriever
 
 
-def build_retriever(name: str) -> DenseRetriever:
-    if name != "dense":
+def build_retriever(name: str) -> Retriever:
+    if name not in {"dense", "sparse", "hybrid"}:
         raise SystemExit(f"unknown retriever: {name}")
     settings = Settings()
     embedder = BgeM3Embedder(model_name=settings.embedding_model)
     qdrant = QdrantClient(url=settings.qdrant_url)
     store = QdrantStore(qdrant, settings.qdrant_collection)
+    if name == "sparse":
+        return SparseRetriever(embedder, store)
+    if name == "hybrid":
+        return HybridRetriever(embedder, store)
     return DenseRetriever(embedder, store)
 
 
