@@ -25,4 +25,4 @@ api:
 ingest:
 	python scripts/run_ingestion.py
 eval:
-	python scripts/run_eval.py
+	python scripts/run_eval.py --retriever dense

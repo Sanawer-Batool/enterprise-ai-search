@@ -11,6 +11,7 @@ venv/
 data/raw/*
 data/processed/*
 data/eval/*
+data/llm_cost_ledger.jsonl
 !data/**/.gitkeep
 *.egg-info/
 .DS_Store

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from qdrant_client import QdrantClient, models
 
 from enterprise_search.embeddings.base import Embedding
@@ -10,6 +12,27 @@ _INDEXED = ("acl_groups", "doc_id", "source", "doc_type", "version")
 
 def _match(key: str, value: str) -> models.FieldCondition:
     return models.FieldCondition(key=key, match=models.MatchValue(value=value))
+
+
+@dataclass(frozen=True)
+class ScoredChunk:
+    chunk_id: str
+    score: float
+    payload: dict
+
+
+def to_qdrant_filter(acl: dict | None) -> models.Filter | None:
+    """Translate security.acl.acl_filter(); None means no access filter."""
+    if acl is None:
+        return None
+    return models.Filter(
+        must=[
+            models.FieldCondition(
+                key=acl["field"],
+                match=models.MatchAny(any=acl["match_any"]),
+            )
+        ]
+    )
 
 
 class QdrantStore:
@@ -91,3 +114,37 @@ class QdrantStore:
 
     def count(self) -> int:
         return self._client.count(self._name, exact=True).count
+
+    def close(self) -> None:
+        self._client.close()
+
+    def search_dense(
+        self, vector: list[float], limit: int, acl: dict | None = None
+    ) -> list[ScoredChunk]:
+        return self._query(vector, "dense", limit, acl)
+
+    def search_sparse(
+        self, indices: list[int], values: list[float], limit: int, acl: dict | None = None
+    ) -> list[ScoredChunk]:
+        query = models.SparseVector(indices=indices, values=values)
+        return self._query(query, "sparse", limit, acl)
+
+    def _query(
+        self,
+        query: list[float] | models.SparseVector,
+        using: str,
+        limit: int,
+        acl: dict | None,
+    ) -> list[ScoredChunk]:
+        response = self._client.query_points(
+            self._name,
+            query=query,
+            using=using,
+            limit=limit,
+            query_filter=to_qdrant_filter(acl),
+            with_payload=True,
+        )
+        return [
+            ScoredChunk(str(point.id), float(point.score), dict(point.payload or {}))
+            for point in response.points
+        ]

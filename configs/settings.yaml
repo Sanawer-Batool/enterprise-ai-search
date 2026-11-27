@@ -16,3 +16,6 @@ retrieval:
 generation:
   max_context_tokens: 6000
   refuse_below_score: 0.2   # tune with the eval harness
+llm:
+  max_budget_usd: 2.0
+  temperature: 0.0

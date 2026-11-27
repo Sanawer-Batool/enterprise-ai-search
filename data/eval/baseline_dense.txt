@@ -1,0 +1,24 @@
+golden queries: 71 {'compliance': 8, 'sec': 17, 'products': 16, 'gitlab-handbook': 11, 'kubernetes': 10, 'python': 9}
+  evaluated 10/71
+  evaluated 20/71
+  evaluated 30/71
+  evaluated 40/71
+  evaluated 50/71
+  evaluated 60/71
+  evaluated 70/71
+
+dense                n    recall@1    recall@5   recall@10         mrr     ndcg@10  evidence@5 evidence@10   lat_ms
+-------------------------------------------------------------------------------------------------------------------
+OVERALL             71       0.845       0.986       1.000       0.908       0.932       0.704       0.718      589
+compliance*          8       1.000       1.000       1.000       1.000       1.000       1.000       1.000      620
+gitlab-handbook     11       0.909       1.000       1.000       0.955       0.966       1.000       1.000      582
+kubernetes          10       0.600       0.900       1.000       0.717       0.786       0.800       0.900      582
+products            16       0.875       1.000       1.000       0.927       0.946       0.000       0.000      540
+python*              9       1.000       1.000       1.000       1.000       1.000       0.889       0.889      607
+sec                 17       0.765       1.000       1.000       0.882       0.913       0.882       0.882      622
+* fewer than 10 queries: treat as noisy
+recall/mrr/ndcg: document level (chunks collapsed to documents).
+evidence@k: top-k chunks include the gold quote from the gold document.
+
+saved data/eval/runs/20261127T085124036363Z_dense.json
+misses (gold doc not in top 10 docs): 0 of 71
