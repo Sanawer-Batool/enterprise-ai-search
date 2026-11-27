@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -111,6 +112,52 @@ class LLMClient:
         )
         self._record(purpose, result)
         return result
+
+    def stream(
+        self, messages: list[dict], *, purpose: str, max_tokens: int = 800
+    ) -> Iterator[str | LLMResult]:
+        """Yield text deltas as they arrive, then one final result with cost and latency."""
+        spent = self.spent_usd()
+        if spent >= self.max_budget_usd:
+            raise BudgetExceededError(
+                f"spent ${spent:.4f} of ${self.max_budget_usd:.2f}; "
+                "raise llm.max_budget_usd to continue"
+            )
+
+        start = time.perf_counter()
+        response = litellm.completion(
+            model=self.model,
+            messages=messages,
+            api_key=self._api_key,
+            temperature=self.temperature,
+            max_tokens=max_tokens,
+            num_retries=3,
+            stream=True,
+            stream_options={"include_usage": True},
+        )
+        chunks = []
+        parts: list[str] = []
+        for chunk in response:
+            chunks.append(chunk)
+            choices = getattr(chunk, "choices", None) or []
+            delta = choices[0].delta.content if choices else None
+            if delta:
+                parts.append(delta)
+                yield delta
+        latency = time.perf_counter() - start
+
+        rebuilt = litellm.stream_chunk_builder(chunks, messages=messages)
+        usage = rebuilt.usage
+        result = LLMResult(
+            text="".join(parts),
+            model=self.model,
+            prompt_tokens=int(usage.prompt_tokens),
+            completion_tokens=int(usage.completion_tokens),
+            cost_usd=float(litellm.completion_cost(completion_response=rebuilt)),
+            latency_s=latency,
+        )
+        self._record(purpose, result)
+        yield result
 
     def _record(self, purpose: str, result: LLMResult) -> None:
         self.ledger_path.parent.mkdir(parents=True, exist_ok=True)

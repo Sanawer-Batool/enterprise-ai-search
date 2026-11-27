@@ -23,7 +23,7 @@ acltest:
 lint:
 	ruff check src tests && ruff format --check src tests
 api:
-	uvicorn enterprise_search.api.main:app --reload --port 8000
+	uvicorn enterprise_search.api.main:app --port 8000
 ingest:
 	python scripts/run_ingestion.py
 eval:
