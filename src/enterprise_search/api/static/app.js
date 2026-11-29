@@ -813,56 +813,79 @@ function buildSourceRow(src, citedSet, includeId = true) {
     card.classList.add(citedSet.has(src.cid) ? "is-cited" : "is-unused");
   }
 
-  const top = document.createElement("div");
-  top.className = "source-top";
-
-  const badges = document.createElement("div");
-  badges.className = "source-badges";
-
   const cidEl = document.createElement("span");
   cidEl.className = "source-cid";
   cidEl.textContent = `[${src.cid}]`;
 
   const colonIdx = src.doc_id.indexOf(":");
   const dataset = colonIdx > 0 ? src.doc_id.slice(0, colonIdx) : "doc";
+  const path = colonIdx > 0 ? src.doc_id.slice(colonIdx + 1) : src.doc_id;
+  const pathSegments = path.split("/");
+  const filename = pathSegments.pop() || "";
+
+  const metadata = document.createElement("div");
+  metadata.className = "source-metadata";
+
+  const docLine = document.createElement("div");
+  docLine.className = "source-doc-line";
+
   const dsBadge = document.createElement("span");
   dsBadge.className = "dataset-badge";
   dsBadge.textContent = dataset;
-  badges.append(cidEl, dsBadge);
-  top.appendChild(badges);
-
-  if (citedSet) {
-    const statusTag = document.createElement("span");
-    const isCited = citedSet.has(src.cid);
-    statusTag.className = `source-status-tag ${isCited ? "cited" : "unused"}`;
-    statusTag.textContent = isCited ? "Cited" : "Retrieved";
-    top.appendChild(statusTag);
-  }
+  docLine.appendChild(dsBadge);
 
   const docPath = document.createElement("div");
   docPath.className = "source-doc-path";
-  docPath.textContent = src.doc_id;
   docPath.title = src.doc_id;
-  card.append(top, docPath);
+  if (pathSegments.length > 0) {
+    const folder = document.createElement("span");
+    folder.className = "source-folder";
+    folder.textContent = `${pathSegments.join("/")}/`;
+    docPath.appendChild(folder);
+  }
+  const filenameEl = document.createElement("span");
+  filenameEl.className = "source-filename";
+  filenameEl.textContent = filename;
+  docPath.appendChild(filenameEl);
+  docLine.appendChild(docPath);
+  metadata.appendChild(docLine);
 
   if (src.section) {
     const section = document.createElement("div");
     section.className = "source-section";
     section.textContent = src.section;
     section.title = src.section;
-    card.appendChild(section);
+    metadata.appendChild(section);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "source-actions";
+  if (citedSet) {
+    const statusTag = document.createElement("span");
+    const isCited = citedSet.has(src.cid);
+    statusTag.className = `source-status-tag ${isCited ? "cited" : "unused"}`;
+    statusTag.textContent = isCited ? "Cited" : "Retrieved";
+    actions.appendChild(statusTag);
   }
 
   if (src.text) {
-    const chunk = document.createElement("details");
-    chunk.className = "source-chunk-details";
-    const summary = document.createElement("summary");
-    summary.textContent = "Show chunk";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "btn-text-link source-chunk-toggle";
+    toggle.textContent = "Show chunk";
+    toggle.setAttribute("aria-expanded", "false");
     const snippet = document.createElement("p");
-    snippet.className = "source-snippet";
+    snippet.className = "source-snippet source-chunk-text";
     snippet.textContent = src.text;
-    chunk.append(summary, snippet);
-    card.appendChild(chunk);
+    snippet.hidden = true;
+    toggle.addEventListener("click", () => {
+      snippet.hidden = !snippet.hidden;
+      toggle.setAttribute("aria-expanded", String(!snippet.hidden));
+    });
+    actions.appendChild(toggle);
+    card.append(cidEl, metadata, actions, snippet);
+  } else {
+    card.append(cidEl, metadata, actions);
   }
 
   if (Array.isArray(src.also_in) && src.also_in.length > 0) {
