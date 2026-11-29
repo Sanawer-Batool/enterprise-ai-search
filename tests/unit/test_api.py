@@ -130,3 +130,13 @@ def test_budget_error_becomes_an_error_event():
     with client_for(services) as client:
         events = parse_sse(ask(client).text)
     assert events[-1][0] == "error"
+
+
+def test_frontend_routes_serve_html_and_assets():
+    services, *_ = build()
+    with client_for(services) as client:
+        home = client.get("/")
+        assert home.status_code == 200
+        assert "Enterprise AI Search" in home.text
+        assert client.get("/static/styles.css").status_code == 200
+        assert client.get("/static/app.js").status_code == 200

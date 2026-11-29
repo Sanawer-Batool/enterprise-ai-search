@@ -15,7 +15,8 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from enterprise_search.generation.answer import finish, prepare
@@ -27,6 +28,7 @@ from enterprise_search.security.users import UnknownUserError, User, UserDirecto
 
 log = logging.getLogger("enterprise_search.ask")
 DEFAULT_LOG_PATH = Path("data/logs/ask.jsonl")
+STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 
 @dataclass
@@ -162,6 +164,13 @@ def create_app(
         yield
 
     app = FastAPI(title="Enterprise AI Search", lifespan=lifespan)
+
+    if STATIC_DIR.is_dir():
+        app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+        @app.get("/", include_in_schema=False)
+        def index() -> FileResponse:
+            return FileResponse(STATIC_DIR / "index.html")
 
     @app.get("/health")
     def health() -> dict:
