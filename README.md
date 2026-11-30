@@ -4,6 +4,9 @@ Natural-language search and grounded question answering over enterprise-style do
 policies and product data. Learning project: public datasets, simulated enterprise features
 (access groups, freshness).
 
+<img width="1824" height="957" alt="image" src="https://github.com/user-attachments/assets/afbf8a0d-eeed-41e5-898e-14723ee5272a" />
+
+
 ## Architecture (v1, local)
 Ingestion: connectors -> parse -> structure-aware chunk -> ACL/metadata enrich -> embed -> index (Qdrant)
 Query: FastAPI -> hybrid retrieval (dense + sparse, ACL-filtered) -> RRF -> rerank -> grounded LLM answer with citations
